@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meet the Crew — the patch dr.</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<style>
+.org{display:grid;gap:14px;justify-items:center}
+.org .lvl{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.node{background:#fff;border:2px solid var(--ink);border-radius:16px;padding:12px 18px;text-align:center;min-width:150px;font-weight:700;color:var(--ink)}
+.node.h{background:var(--coral);color:#fff;border-color:var(--coral)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.split .col{border-radius:var(--r);padding:24px}
+.hum{background:#FFF1CC}.ai{background:#ECEEEE}
+.split ul{padding-left:20px;margin:0}
+.tl{border-left:3px solid var(--coral);margin-left:10px;padding-left:22px}
+.tl div{margin-bottom:18px;position:relative}.tl div:before{content:"";position:absolute;left:-30px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--coral)}
+.tl b{color:var(--ink)}
+.never li{margin-bottom:6px}
+.who{display:flex;gap:16px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px;margin-bottom:14px}
+.who svg{flex:none;width:84px;height:84px}
+.lv{display:inline-block;padding:2px 10px;border-radius:99px;font-size:.75rem;font-weight:700;background:var(--cream);margin-right:6px}
+@media(max-width:760px){.split{grid-template-columns:1fr}.who{flex-direction:column}}
+</style></head>
+<body>
+<div id="proto-bar"></div><header class="nav" id="nav"></header>
+<main>
+<section style="background:linear-gradient(180deg,var(--cream),var(--paper))">
+  <div class="wrap narrow" style="text-align:center">
+    <span class="eyebrow">The paragon</span>
+    <h1>One man. One trowel. A crew that never sleeps.</h1>
+    <p class="lede" style="margin:0 auto 22px">Dallas owns everything that needs hands, eyes and a ladder. His AI crew owns everything that lives on a screen. Nobody pretends to be anyone else, and nobody sends anything binding without Dallas saying so.</p>
+    <a class="btn primary" href="#sceptic">I'm a sceptic — show me →</a>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="eyebrow">The split</span><h2>Who does what</h2>
+    <div class="split" style="margin-top:20px">
+      <div class="col hum"><h3>🧑‍🔧 Dallas — the hands</h3><ul><li>Walking the job, reading the wall</li><li>Plastering, sanding, painting, finishing</li><li>Deciding the price and the promise</li><li>Talking to customers who want a human</li><li>Final say on every quote, invoice and refund</li><li>Spotting the thing no photo shows</li></ul></div>
+      <div class="col ai"><h3>🤖 The crew — the head &amp; the paperwork</h3><ul><li>Answering enquiries at 10 pm on a Sunday</li><li>Drafting quotes from photos for approval</li><li>Scheduling, reminders, travel-time sanity</li><li>Invoices, receipts, chasing, bookkeeping</li><li>Website, Google profile, review requests</li><li>Cheering when a job closes (genuinely)</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <span class="eyebrow" style="color:var(--sun)">The org chart</span><h2>Dallas &amp; Co.</h2>
+    <div class="org" style="margin:24px 0 8px">
+      <div class="node h">Dallas — Principal Plasterer, Chief Wall Whisperer</div>
+      <div style="color:var(--sage)">↓ approves ↓</div>
+      <div class="node" style="background:var(--ink2);color:#fff;border-color:var(--sage)">Head Office — Claude (the coordinator)</div>
+      <div style="color:var(--sage)">↓ runs ↓</div>
+      <div class="lvl"><div class="node">Quill</div><div class="node">Tally</div><div class="node">Dispatch</div><div class="node">Beacon</div><div class="node">Chuffed</div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <span class="eyebrow">Meet them</span><h2>The crew, one by one</h2>
+    <div id="bios" style="margin-top:20px"></div>
+  </div>
+</section>
+
+<section class="cream">
+  <div class="wrap narrow">
+    <span class="eyebrow">A day in the life</span><h2>Dallas's Tuesday</h2>
+    <div class="tl" style="margin-top:22px">
+      <div><b>6:45 am — Morning brief (Head Office).</b> Today's jobs in drive-order, weather, materials to grab, one overnight enquiry worth ringing.</div>
+      <div><b>7:30 am — Dispatch.</b> Reminder text goes to the 8 am customer: "Dallas is on his way." Calendar already blocked for travel.</div>
+      <div><b>On site — nobody.</b> Phone on silent. The crew holds enquiries; urgent ones buzz once.</div>
+      <div><b>12:30 pm — Quill.</b> Three photo quotes drafted. Dallas approves two with a thumb, edits one price, done between sandwiches.</div>
+      <div><b>3:45 pm — Tally.</b> Job finished → invoice built from the quote, one-tap send. Deposit already matched.</div>
+      <div><b>4:00 pm — Chuffed.</b> "Another one on the board. That's 6 clean finishes this week. Go home, Doctor."</div>
+      <div><b>Sunday 5 pm — Head Office.</b> Weekly numbers on one page, next week's schedule, any customer gone quiet.</div>
+    </div>
+  </div>
+</section>
+
+<section id="sceptic">
+  <div class="wrap narrow">
+    <span class="eyebrow">Sceptic's corner</span><h2>"Mate, I don't trust AI."</h2>
+    <p class="lede">Good. Nobody should, blindly. Here's the deal — built in, not bolted on.</p>
+    <div class="sceptic" style="margin:22px 0"><h3>The Five House Rules</h3>
+      <ol class="never"><li><b>Dallas approves anything binding.</b> Quotes, prices, bookings, refunds, promises. The crew drafts; Dallas signs off.</li>
+      <li><b>The crew always says it's AI.</b> Customers are never tricked into thinking they're chatting with a person.</li>
+      <li><b>No money moves without a human yes.</b> Invoices drafted, payments reconciled — transfers and refunds are Dallas's.</li>
+      <li><b>Receipts for everything.</b> A plain activity log shows what the crew did and why. If it can't explain itself, it doesn't act.</li>
+      <li><b>Big red off switch.</b> One setting pauses the lot. Dallas can go back to pen and paper tomorrow and lose nothing — the data is his.</li></ol></div>
+    <h3>The autonomy ladder</h3>
+    <p><span class="lv">Level 0</span> Suggests only. <span class="lv">Level 1</span> Drafts, Dallas approves. <span class="lv">Level 2</span> Acts, then reports (reminders, thank-you texts, review requests). The crew starts at Level 0–1 and earns Level 2 job by job.</p>
+    <div class="faq" style="margin-top:18px">
+      <details><summary>What if it gets a quote wrong?</summary><p>It can't send one without Dallas. And every draft shows its working: photos seen, rates used, what it wasn't sure about.</p></details>
+      <details><summary>Will it replace me?</summary><p>It can't hold a trowel. It replaces the 8 pm admin slog, not the craft — that's the whole point.</p></details>
+      <details><summary>What does it cost to run?</summary><p>Mostly software subscriptions of tens of dollars a month plus AI usage — see the strategy pack for the current price list. Dallas decides what to switch on.</p></details>
+      <details><summary>What if I hate it?</summary><p>Switch off any crew member individually. The website, calendar, invoices and books keep working because they're standard tools, not AI.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap" style="text-align:center">
+    <h2>Chuffed's Wall of Wins</h2>
+    <p class="lede" style="margin:0 auto 18px">Press the button when a job's done. Go on.</p>
+    <div class="member" style="max-width:360px;margin:0 auto 14px" id="chuf"></div>
+    <button class="btn primary" id="win">Job done 🎉</button>
+    <p id="wins" class="mut" style="margin-top:12px"></p>
+  </div>
+</section>
+</main>
+<div id="foot"></div>
+<script src="js/site.js"></script>
+<script>
+PD.mount('');
+const crew = [
+ ['head','Head Office (Claude)','Coordinator','Runs the other five, plans the week, writes the Sunday brief, talks to Dallas in plain English. Builds and maintains the website. Escalates anything it\'s unsure about.','Level 1','Never acts on money or customers alone.'],
+ ['quill','Quill','Enquiries & quotes','Answers website chat, reads photos, drafts quotes from Dallas\'s price book, replies to Airtasker/Gumtree/hipages leads — always labelled as AI.','Level 1','Never sends a price Dallas hasn\'t approved.'],
+ ['tally','Tally','Invoices & books','Turns finished jobs into invoices, matches deposits, files receipts, chases overdue accounts politely, preps BAS/GST numbers for the accountant.','Level 1','Never pays, refunds or moves money.'],
+ ['dispatch','Dispatch','Calendar & jobs','Slots jobs by suburb to cut driving, sends reminders, holds emergency slots, reschedules when it rains on an exterior job.','Level 1–2','Never double-books Dallas\'s personal time.'],
+ ['beacon','Beacon','Web, Google &amp; reviews','Keeps the Google profile fresh, posts finished-job photos (with permission), asks happy customers for reviews, tracks which channels pay.','Level 2','Never fakes or buys a review. Ever.'],
+ ['chuffed','Chuffed','Morale officer','Celebrates wins, flags burnout (6 jobs in 3 days? Take Thursday), reminds Dallas he\'s good at this on the days he doubts it.','Level 2','Never nags about admin. Never flatters falsely.']
+];
+document.getElementById('bios').innerHTML = crew.map(c => `<div class="who">${PD.avatar(c[0],84)}<div><div class="role" style="font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--coral2)">${c[2]}</div><h3 style="margin-bottom:6px">${c[1]}</h3><p style="margin-bottom:8px">${c[3]}</p><span class="lv">${c[4]}</span><span class="note">${c[5]}</span></div></div>`).join('');
+document.getElementById('chuf').innerHTML = PD.avatar('chuffed',110);
+const lines = ['Clean finish. Zero evidence. Textbook.','That wall has no idea what hit it.','Another one for the Doctor. Pat on the back, then ice for it.','Customer\'s going to write a review. Beacon\'s already warming up.','Smooth as. Go eat something with protein in it.'];
+let n = PD.store.get('pd_wins',0);
+const show = () => document.getElementById('wins').textContent = n ? `${n} win${n>1?'s':''} on the board. ` + lines[n % lines.length] : 'Nothing yet. The wall is waiting.';
+show(); document.getElementById('win').onclick = () => { n++; PD.store.set('pd_wins', n); show(); PD.toast('Chuffed: ' + lines[n % lines.length]); };
+</script></body></html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agents, Strata &amp; Trades — the patch dr.</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css"></head>
+<body>
+<div id="proto-bar"></div><header class="nav" id="nav"></header>
+<main>
+<section style="background:linear-gradient(180deg,var(--cream),var(--paper))"><div class="wrap narrow">
+  <span class="eyebrow">For agents, strata managers &amp; trades</span>
+  <h1>The fast-lane.</h1>
+  <p class="lede">You've got keys to return, an inspection Thursday and eleven other jobs. Send the address, get a time and a price back — with before/after photos and a tidy invoice that matches your PO.</p>
+</div></section>
+
+<section><div class="wrap">
+  <div class="cards">
+    <div class="card"><div class="ico">⏱️</div><h3>Fast-lane response</h3><p>Same-day acknowledgement, a firm price within hours, next-day slots held for agent work.</p></div>
+    <div class="card"><div class="ico">📸</div><h3>Photo-backed jobs</h3><p>Before/after photos on every job, shared automatically to the job link for your file.</p></div>
+    <div class="card"><div class="ico">🧾</div><h3>PO-matched invoices</h3><p>Quote your PO number on the request; it appears on the invoice. No back-and-forth.</p></div>
+    <div class="card"><div class="ico">🔁</div><h3>"Doctor's Rounds" plan</h3><p>Rolling maintenance for strata and rental portfolios — a monthly visit that clears the list. Priced per visit or per portfolio.</p></div>
+  </div>
+</div></section>
+
+<section class="cream"><div class="wrap qb">
+  <div class="panel"><h2 style="font-size:1.8rem">Send a job request</h2>
+    <form id="agent-form">
+      <div class="row2"><div><label for="a1">Your name / agency</label><input id="a1" name="name" required></div><div><label for="a2">Mobile</label><input id="a2" name="phone" required inputmode="tel"></div></div>
+      <div class="row2"><div><label for="a3">Property address</label><input id="a3" name="suburb" required></div><div><label for="a4">PO / reference</label><input id="a4" name="po"></div></div>
+      <label for="a5">What's needed?</label><select id="a5" name="job"><option>Bond-back patch &amp; touch-up</option><option>Between-tenancy repaint</option><option>Water-stain / ceiling repair</option><option>Common-area maintenance</option><option>Other (describe below)</option></select>
+      <div class="row2"><div><label for="a6">Deadline</label><input id="a6" type="date" name="deadline"></div><div><label for="a7">Access</label><select id="a7" name="access"><option>Keys at agency</option><option>Tenant home — call first</option><option>Lockbox</option><option>Vacant</option></select></div></div>
+      <label for="a8">Notes / photos</label><textarea id="a8" name="notes" rows="3"></textarea><input type="file" accept="image/*" multiple style="margin-top:8px">
+      <p style="margin:16px 0 0"><button class="btn primary">Send to Dallas</button></p>
+    </form><div id="a-done"></div></div>
+  <div><div class="panel"><h3>Trades: you leave the hole, we leave it invisible</h3><p>Electricians, air-con installers, plumbers, NBN techs. Add "the patch dr." to your handover pack and send the customer our way after install. Referral thank-you per completed job (Dallas sets the amount).</p><p class="note">Operational idea from local demand: lots of St Kilda patch jobs are posted right after aircon, lighting and electrical work.</p></div>
+  <div class="panel" style="margin-top:16px"><h3>Strata &amp; owners corporations</h3><p>Stairwells, lobbies, car-park lines, ceilings. Scope walk, written quote for committee, scheduled outside peak hours.</p></div></div>
+</div></section>
+</main>
+<div id="foot"></div>
+<script src="js/site.js"></script>
+<script>PD.mount('');
+document.getElementById('agent-form').onsubmit = e => { e.preventDefault(); const fd = new FormData(e.target);
+  const l = PD.saveLead({id:'PD-'+(1000+PD.leads().length+1), ts:Date.now(), src:'Agent fast-lane', name:fd.get('name'), phone:fd.get('phone'), suburb:fd.get('suburb'), notes:(fd.get('po')?'PO '+fd.get('po')+' · ':'')+fd.get('notes'), lines:[fd.get('job')], low:0, high:0, status:'New'});
+  document.getElementById('a-done').innerHTML = `<div class="panel" style="margin-top:14px;background:#F3F4F4"><b>Got it — ${l.id}.</b> Fast-lane jobs show at the top of Dallas's HQ inbox.</div>`; e.target.reset(); PD.toast('Sent to HQ'); };
+</script></body></html>

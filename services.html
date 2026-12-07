@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Services — the patch dr.</title>
+<meta name="description" content="Plastering, painting, ceilings, cornices and strata maintenance.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<div id="proto-bar"></div>
+<header class="nav" id="nav"></header>
+<main>
+<section class="pagehead"><div class="wrap"><h1>Our Services</h1><svg class="swoosh" viewBox="0 0 150 12" aria-hidden="true"><path d="M3 8C40 2 100 2 147 7"/></svg><p>From a single patch to a full repaint — done cleanly.</p></div></section>
+<section id="plastering" class=""><div class="wrap two"><div><span class="eyebrow">Service</span><h2>Plastering &amp; Repairs</h2><svg class="swoosh" viewBox="0 0 150 12" aria-hidden="true"><path d="M3 8C40 2 100 2 147 7"/></svg><p>Cracks, holes, dents and tired walls made smooth again. Repairs are blended so you can’t find them afterwards.</p><a class="btn primary" href="contact.html#quote">Get a Free Quote</a></div><ul class="tick"><li>Hole and crack repairs</li><li>Patch and skim coats</li><li>Water-damage repairs</li><li>Plasterboard replacement</li><li>Corner bead and door-frame repairs</li></ul></div></section><section id="painting" class=""><div class="wrap two"><div><span class="eyebrow">Service</span><h2>Painting</h2><svg class="swoosh" viewBox="0 0 150 12" aria-hidden="true"><path d="M3 8C40 2 100 2 147 7"/></svg><p>Interior painting with proper prep: fill, sand, prime, two coats. Colour-matched to what’s already there, or a fresh palette.</p><a class="btn primary" href="contact.html#quote">Get a Free Quote</a></div><ul class="tick"><li>Touch-ups and feature walls</li><li>Full room and whole-home repaints</li><li>Doors, trims and skirting</li><li>Bond-back and pre-sale refresh</li><li>Colour matching</li></ul></div></section><section id="ceilings" class="plaster"><div class="wrap two"><div><span class="eyebrow">Service</span><h2>Ceilings &amp; Cornices</h2><svg class="swoosh" viewBox="0 0 150 12" aria-hidden="true"><path d="M3 8C40 2 100 2 147 7"/></svg><p>Sagging, stained or cracked ceilings, and cornices that need repairing, replacing or installing from scratch.</p><a class="btn primary" href="contact.html#quote">Get a Free Quote</a></div><ul class="tick"><li>Ceiling patching and repainting</li><li>Stain blocking</li><li>Cornice repair and install</li><li>Ceiling rose and detail work</li><li>Period-home plasterwork (assessed first)</li></ul></div></section><section id="strata" class=""><div class="wrap two"><div><span class="eyebrow">Service</span><h2>Strata &amp; Agents</h2><svg class="swoosh" viewBox="0 0 150 12" aria-hidden="true"><path d="M3 8C40 2 100 2 147 7"/></svg><p>Fast turnaround for property managers, owners corporations and landlords. Photo quotes, tidy invoices, tenant-friendly scheduling.</p><a class="btn primary" href="contact.html#quote">Get a Free Quote</a></div><ul class="tick"><li>Priority booking lane for agents</li><li>Photo-based quotes</li><li>Tidy invoices with PO numbers</li><li>Tenant access coordination</li><li>Bond-back repair lists</li></ul></div></section><section><div class="wrap center"><h2>Not sure what you need?</h2><svg class="swoosh" viewBox="0 0 150 12" aria-hidden="true"><path d="M3 8C40 2 100 2 147 7"/></svg><p class="lede" style="margin:0 auto 20px">Send photos and we’ll scope it for you. <a href="agents.html">Agents and strata: fast lane →</a></p><a class="btn primary" href="contact.html#quote">Get a Free Quote</a></div></section></main>
+<div id="foot"></div>
+<script src="js/site.js"></script>
+<script>
+PD.mount('');
+PD.ready(() => {
+  const here=location.pathname.split('/').pop()||'index.html';
+  document.querySelectorAll('nav.links > a').forEach(a=>{ if(a.getAttribute('href')===here) a.classList.add('on'); });
+});
+</script>
+</body>
+</html>

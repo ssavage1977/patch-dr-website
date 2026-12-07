@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our Work — the patch dr.</title>
+<meta name="description" content="Before and after repairs by the patch dr.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<div id="proto-bar"></div>
+<header class="nav" id="nav"></header>
+<main>
+<section class="pagehead"><div class="wrap"><h1>Our Work</h1><svg class="swoosh" viewBox="0 0 150 12" aria-hidden="true"><path d="M3 8C40 2 100 2 147 7"/></svg><p>Drag the slider. Sample artwork for now — Dallas’s real photos drop straight in.</p></div></section>
+<section><div class="wrap"><div class="gal">
+<figure><div class="ba"><div class="before" id="ba1b"></div><div class="after" id="ba1a"></div><span class="lab">BEFORE</span><span class="lab r">AFTER</span><input type="range" min="0" max="100" value="50" aria-label="Before and after slider"></div><figcaption>Water-stained ceiling patch and repaint</figcaption></figure>
+<figure><div class="ba"><div class="before" id="ba2b"></div><div class="after" id="ba2a"></div><span class="lab">BEFORE</span><span class="lab r">AFTER</span><input type="range" min="0" max="100" value="50" aria-label="Before and after slider"></div><figcaption>Cracked wall, skimmed and painted</figcaption></figure>
+<figure><img src="img/hero-painter.jpg" alt="Painter working on a ceiling cornice" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px" onerror="this.style.display='none'"><figcaption>Cornice detail on site</figcaption></figure>
+</div>
+<p class="note" style="margin-top:20px">Placeholder gallery. The site pulls photos from Dallas’s job folder so every finished job can become a before/after in seconds.</p></div></section>
+<section class="cta2"><div class="bg"></div><div class="wrap"><h2>Your wall could be <em>next.</em></h2><a class="btn primary" href="contact.html#quote">Get a Free Quote</a></div></section>
+</main>
+<div id="foot"></div>
+<script src="js/site.js"></script>
+<script>
+PD.mount('');
+PD.ready(() => {
+  const here=location.pathname.split('/').pop()||'index.html';
+  document.querySelectorAll('nav.links > a').forEach(a=>{ if(a.getAttribute('href')===here) a.classList.add('on'); });
+  document.getElementById('ba1b').innerHTML=PD.baSVG(false);document.getElementById('ba1a').innerHTML=PD.baSVG(true);document.getElementById('ba2b').innerHTML=PD.baSVG(false);document.getElementById('ba2a').innerHTML=PD.baSVG(true);PD.initBA();
+});
+</script>
+</body>
+</html>

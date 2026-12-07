@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reviews — the patch dr.</title>
+<meta name="description" content="Customer reviews for the patch dr.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<div id="proto-bar"></div>
+<header class="nav" id="nav"></header>
+<main>
+<section class="pagehead"><div class="wrap"><h1>Reviews</h1><svg class="swoosh" viewBox="0 0 150 12" aria-hidden="true"><path d="M3 8C40 2 100 2 147 7"/></svg><p>What St Kilda and Bayside customers say.</p></div></section>
+<section><div class="wrap"><div class="revs" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))"><div class="rev"><div class="stars">★★★★★</div><p>Dallas patched and painted our ceiling and you honestly can’t tell where the damage was. On time, tidy and fair on price.</p><div class="who">Jason V.</div></div><div class="rev"><div class="stars">★★★★★</div><p>Fast, friendly and the finish is perfect. He cleaned up after himself — the place was spotless.</p><div class="who">Erin M.</div></div><div class="rev"><div class="stars">★★★★★</div><p>Needed it done before inspection. Dallas fitted us in and delivered. Walls look brand new.</p><div class="who">Charles Z.</div></div><div class="rev"><div class="stars">★★★★★</div><p>More reviews will load here from Dallas’s Google Business profile automatically.</p><div class="who">[Placeholder]</div></div></div><div class="panel" style="margin-top:30px;max-width:620px"><h3>Had Dallas in?</h3><p>Beacon (the website assistant) sends a friendly review request two days after every paid invoice. Dallas sees every review before it’s replied to.</p></div></div></section></main>
+<div id="foot"></div>
+<script src="js/site.js"></script>
+<script>
+PD.mount('');
+PD.ready(() => {
+  const here=location.pathname.split('/').pop()||'index.html';
+  document.querySelectorAll('nav.links > a').forEach(a=>{ if(a.getAttribute('href')===here) a.classList.add('on'); });
+});
+</script>
+</body>
+</html>

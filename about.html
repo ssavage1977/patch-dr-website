@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About — the patch dr.</title>
+<meta name="description" content="Meet Dallas, the tradie behind the patch dr.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<div id="proto-bar"></div>
+<header class="nav" id="nav"></header>
+<main>
+<section class="pagehead"><div class="wrap"><h1>About the patch dr.</h1><svg class="swoosh" viewBox="0 0 150 12" aria-hidden="true"><path d="M3 8C40 2 100 2 147 7"/></svg><p>One tradie, a trowel, and a very low tolerance for visible patches.</p></div></section>
+<section><div class="wrap two"><div>
+<span class="eyebrow">Meet Dallas</span><h2>The man with the trowel</h2><svg class="swoosh" viewBox="0 0 150 12" aria-hidden="true"><path d="M3 8C40 2 100 2 147 7"/></svg>
+<p>The patch dr. is Dallas — a plasterer and painter working out of St Kilda and across Melbourne's bayside. He started out fixing the small stuff other trades won't touch: a hole from a door handle, a crack above a window, water-stained ceilings that make a rental look tired.</p>
+<p>The idea is simple. Show up when you say. Fix it properly. Leave nothing behind but a wall you stop noticing. That's what "no trace left" means.</p>
+<p><i>[Placeholder bio — Dallas to rewrite in his own words, add years in the trade, trade licence and insurance details.]</i></p>
+<ul class="tick"><li>Plastering: patches, skim coats, ceilings, cornices</li><li>Painting: touch-ups through to full interior repaints</li><li>Rentals, bond-backs, strata and owner-occupiers</li></ul></div>
+<div><img src="img/hero-painter.jpg" alt="Dallas on the job" style="width:100%;border-radius:10px;box-shadow:var(--shadow)" onerror="this.style.display='none'"><div class="sceptic" style="margin-top:22px"><h3>Not an AI company</h3><p>Dallas is an AI sceptic, and that's fair. Every wall is done by hand. The software only handles the paperwork in the background — quotes, bookings, invoices — so Dallas can stay on the tools. <a href="crew.html">See how it works →</a></p></div></div></div></section>
+<section class="stepsband"><div class="wrap"><div class="big">What we stand for</div><div class="row"><div><h3>Clean</h3><p>Drop sheets, dust control and a tidy finish every time.</p></div><div><h3>Honest</h3><p>Written quotes. If it needs a specialist, we say so.</p></div><div><h3>On time</h3><p>Booked slots, kept. A text if anything changes.</p></div><div><h3>Invisible</h3><p>Repairs that blend. That's the whole job.</p></div></div></div></section>
+<section class="cta2"><div class="bg"></div><div class="wrap"><h2>Let's fix it. <em>Properly.</em></h2><a class="btn primary" href="contact.html#quote">Get a Free Quote</a></div></section>
+</main>
+<div id="foot"></div>
+<script src="js/site.js"></script>
+<script>
+PD.mount('');
+PD.ready(() => {
+  const here=location.pathname.split('/').pop()||'index.html';
+  document.querySelectorAll('nav.links > a').forEach(a=>{ if(a.getAttribute('href')===here) a.classList.add('on'); });
+});
+</script>
+</body>
+</html>

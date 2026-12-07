@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact — the patch dr.</title>
+<meta name="description" content="Get a free quote, book a visit or call the patch dr.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<div id="proto-bar"></div>
+<header class="nav" id="nav"></header>
+<main>
+<section class="pagehead"><div class="wrap"><h1>Contact</h1><svg class="swoosh" viewBox="0 0 150 12" aria-hidden="true"><path d="M3 8C40 2 100 2 147 7"/></svg><p>Quote, book or just call.</p></div></section>
+<section class="plaster"><div class="wrap two"><div><span class="eyebrow">Get in touch</span><h2>Talk to Dallas</h2><svg class="swoosh" viewBox="0 0 150 12"><path d="M3 8C40 2 100 2 147 7"/></svg>
+<p><b>Phone / text:</b> <a href="tel:0422782198">0422 782 198</a><br><b>Email:</b> <a href="mailto:speakto@thepatchdr.au">speakto@thepatchdr.au</a><br><b>Area:</b> St Kilda, Bayside &amp; Melbourne-wide<br><b>Hours:</b> Mon–Sat, 7am–5pm <i>(placeholder)</i></p>
+<p><a class="btn primary" href="#quote">Instant quote</a> <a class="btn dark" href="#book">Book a visit</a></p></div>
+<div><div class="sceptic"><h3>Fast lane for agents &amp; strata</h3><p>Property managers get priority booking, PO-ready invoices and photo quotes. <a href="agents.html">Use the agent form →</a></p></div></div></div></section>
+<section id="quote">
+  <div class="wrap">
+    <span class="eyebrow">Instant quote tool</span><h2>What's it going to cost?</h2><svg class="swoosh" viewBox="0 0 150 12"><path d="M3 8C40 2 100 2 147 7"/></svg>
+    <p class="lede">Mix and match jobs, tweak the details, get a range. Then send it to Dallas for a firm price.</p>
+    <div class="qb" id="qb" style="margin-top:26px">
+      <div class="panel">
+        <label for="q-svc">What needs fixing?</label>
+        <div class="row2"><select id="q-svc"></select>
+          <div style="display:flex;gap:8px;align-items:center"><input id="q-qty" type="number" min="1" max="99" value="1" aria-label="Quantity"><span id="q-unit" class="mut" style="white-space:nowrap">each</span></div></div>
+        <p style="margin:12px 0 0"><button class="btn dark sm" id="q-add" type="button">+ Add to quote</button></p>
+        <ul class="lines" id="q-lines" aria-live="polite"></ul>
+        <label>Access</label><div class="chips" id="m-access"></div>
+        <label>Finish</label><div class="chips" id="m-finish"></div>
+        <label>Condition</label><div class="chips" id="m-prep"></div>
+        <label>When?</label><div class="chips" id="m-when"></div>
+        <p class="note" style="margin-top:14px">Placeholder pricing based on St Kilda market ranges. Dallas confirms every quote — nothing is binding until he does.</p>
+      </div>
+      <div>
+        <div class="total" id="q-out" aria-live="polite"></div>
+        <div id="q-actions" class="panel" style="margin-top:16px" hidden>
+          <h3>Send it to Dallas</h3>
+          <form id="q-form">
+            <div class="row2"><div><label for="n1">Name</label><input id="n1" name="name" required autocomplete="name"></div><div><label for="p1">Mobile</label><input id="p1" name="phone" required autocomplete="tel" inputmode="tel"></div></div>
+            <label for="s1">Suburb</label><input id="s1" name="suburb" required>
+            <label for="q-photos">Photos (up to 6)</label><input id="q-photos" type="file" accept="image/*" multiple><div id="q-prev"></div>
+            <label for="no">Anything else?</label><textarea id="no" name="notes" rows="2" placeholder="Access, parking, tenants home…"></textarea>
+            <p style="margin:14px 0 0"><button class="btn primary" type="submit">Request firm quote</button></p>
+            <p class="note" style="margin-top:8px">Suggested deposit when you accept: <b id="q-dep"></b> (20%).</p>
+          </form>
+          <div id="q-done"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section><section class="cream" id="book">
+  <div class="wrap">
+    <span class="eyebrow">Book a time</span><h2>Free on-site assessment</h2>
+    <p class="lede">Prefer a face-to-face? Pick a slot. Greyed-out ones are taken (sample availability — the live version reads Dallas's Google Calendar).</p>
+    <div class="panel" style="margin-top:22px">
+      <div class="cal" id="cal" role="group" aria-label="Available times"></div>
+      <p style="margin:18px 0 0">Selected: <b id="b-sel">none yet</b></p>
+      <form id="b-form"><div class="row2"><div><label for="bn">Name</label><input id="bn" name="name" required></div><div><label for="bp">Mobile</label><input id="bp" name="phone" required inputmode="tel"></div></div>
+        <label for="bs">Address / suburb</label><input id="bs" name="suburb" required><p style="margin:14px 0 0"><button class="btn primary">Book assessment</button></p></form>
+    </div>
+  </div>
+</section><section class="cream">
+  <div class="wrap">
+    <span class="eyebrow">Where we work</span><h2>St Kilda local, Bayside regular.</h2>
+    <p class="lede">Check your postcode.</p>
+    <form id="zone-form" class="panel" style="max-width:520px;margin-top:16px"><label for="pc">Postcode</label><div style="display:flex;gap:8px"><input id="pc" name="pc" inputmode="numeric" maxlength="4" placeholder="e.g. 3182"><button class="btn dark">Check</button></div><p id="zone-out" style="margin:12px 0 0" aria-live="polite"></p></form>
+    <p class="note" style="margin-top:12px">Core: St Kilda · Balaclava · Elwood · Elsternwick · Windsor · South Melbourne · Albert Park · Port Melbourne. Bayside: Brighton · Hampton · Sandringham · Black Rock.</p>
+  </div>
+</section></main>
+<div id="foot"></div>
+<script src="js/site.js"></script>
+<script>
+PD.mount('');
+PD.ready(() => {
+  const here=location.pathname.split('/').pop()||'index.html';
+  document.querySelectorAll('nav.links > a').forEach(a=>{ if(a.getAttribute('href')===here) a.classList.add('on'); });
+  PD.initQuote(); PD.initBooking(); PD.initZone();
+});
+</script>
+</body>
+</html>

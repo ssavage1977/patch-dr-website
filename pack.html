@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strategy Pack — the patch dr.</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<style>
+.toc{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.toc a{background:#fff;border:1px solid var(--line);padding:6px 14px;border-radius:99px;text-decoration:none;font-weight:600;font-size:.88rem}
+section.doc{padding:44px 0;border-bottom:1px solid var(--line)}
+.doc h2{margin-top:0}.doc h3{margin-top:26px}
+.flag{background:#FFF1CC;border-left:5px solid var(--sun);padding:12px 16px;border-radius:8px;margin:16px 0;font-size:.92rem}
+.score{display:inline-block;min-width:34px;text-align:center;background:var(--ink);color:#fff;border-radius:8px;padding:2px 8px;font-weight:700}
+.lanes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.arch{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px;overflow-x:auto}
+ul.tight li{margin-bottom:6px}
+</style></head>
+<body>
+<div id="proto-bar"></div><header class="nav" id="nav"></header>
+<main><div class="wrap narrow" style="padding-top:34px">
+<span class="eyebrow">Strategy pack · prepared for Simon &amp; Dallas · 29 Nov 2026</span>
+<h1 style="font-size:2.6rem">the patch dr. — plan on a page (well, several)</h1>
+<p class="lede">Markets, brand, website capabilities, channels, systems and the AI crew. Every number is sourced or flagged as an assumption.</p>
+<div class="toc"><a href="#c0">0. Read first</a><a href="#c1">1. Markets</a><a href="#c2">2. Brand</a><a href="#c3">3. Site capabilities</a><a href="#c4">4. Channels &amp; plan</a><a href="#c5">5. Architecture</a><a href="#c6">6. Business tools</a><a href="#c7">7. AI crew model</a><a href="#c8">8. Next steps</a></div>
+
+<section class="doc" id="c0"><h2>0. Read first — constraints &amp; assumptions</h2>
+<div class="flag"><b>Facts I could confirm about the business:</b> trading as "the patch dr." with a live site at <b>thepatchdr.au</b> (St Kilda West, 0422 782 198, speakto@thepatchdr.au), "Premium Plastering &amp; Painting services, Melbourne wide" (Facebook, 459 followers). Yellow Pages also lists reviews dated 2017 and July 2025.</div>
+<ul class="tight">
+<li><b>Existing domain:</b> Dallas already runs <b>thepatchdr.au</b> (email speakto@thepatchdr.au). That stays the primary and only brand domain. Simon's <b>patchdoctor.com.au</b> and <b>drpatch.com.au</b> become 301 redirects to it, so nothing is wasted and Dallas's existing email address keeps working.</li>
+<li><b>Photos:</b> Facebook blocks automated reading beyond the intro text, and I haven't reused his photos or anyone's image. The prototype uses illustrations; real photos drop into <code>img/</code> (Dallas's portrait → <code>img/dallas.jpg</code>). I can't create a photo of a real person, so the hero uses an illustrated Dallas until we have one.</li>
+<li><b>Prices</b> on the site are <b>placeholders</b> derived from St Kilda market ranges. Dallas sets the real price book.</li>
+<li><b>GST:</b> I don't know whether Dallas is registered. The prototype assumes <b>not</b> (one switch flips it).</li>
+<li><b>Licensing:</b> Victorian domestic building work over a threshold needs a written contract and, in some cases, registration — check current Victorian Building Authority rules before quoting large jobs. Pre-1970 lead paint and older asbestos-containing plaster are real St Kilda risks; build a "pause and test" step into every period-home job.</li>
+<li><b>Not live:</b> the payment demo has no card fields and charges nothing. The quote/booking forms save to the browser only. Making it live needs hosting, form handling and a Stripe account (section 5).</li>
+</ul></section>
+
+<section class="doc" id="c1"><h2>1. Most rewarding markets (St Kilda &amp; Bayside)</h2>
+<h3>What the data says</h3>
+<ul class="tight">
+<li>City of Port Phillip: about 104,000 residents (ABS ERP 2022); roughly 91% of dwellings are medium or high density, and the St Kilda neighbourhoods are dominated by flats/apartments and lone-person households. Renters are about half of households (49% council-wide in 2016). Many residential areas sit under heritage or neighbourhood-character overlays.</li>
+<li>Result: lots of small, frequent jobs (bond-back, post-trade patching, ceiling repairs) and few big ones — plus a dense cluster of strata buildings.</li>
+<li>Bayside is the opposite: owner-occupied, high-value homes. Aug 2026 medians: Brighton about $3.24m, Hampton about $2.49m, Elwood about $2.1m, Sandringham roughly $2.0–2.3m; agents report the $3m–$7m bracket as the busiest. Bayside house yields are about 2.8% (units 3.3%).</li>
+<li>Price benchmarks (Airtasker, St Kilda): plasterer median about $199 (range $120–$334, 64 reviews, 4.98★); painter median about $250 (range $150–$495, 205 reviews, 4.94★). Local reviews are near-perfect, and tasks as low as $5–$10 are posted — so the bottom of that market is a race Dallas should <i>not</i> run.</li>
+</ul>
+<h3>Ranked segments</h3>
+<div class="tablewrap"><table class="t"><tr><th>#</th><th>Segment</th><th>Why it pays</th><th>Typical job</th><th>Score*</th><th>First move</th></tr>
+<tr><td>1</td><td><b>Property managers &amp; agents</b> (St Kilda, Windsor, Elwood, Balaclava)</td><td>Repeat work, bond-back and turnover cycles, pay on invoice; one relationship = dozens of jobs</td><td>$240–$900</td><td><span class="score">4.6</span></td><td>Agent fast-lane page, 20-agency outreach list, PO-matched invoices</td></tr>
+<tr><td>2</td><td><b>Bayside premium owner-occupiers &amp; pre-sale</b> (Brighton, Hampton, Sandringham, Elwood)</td><td>High-value homes, higher tolerance for premium pricing, presentation before auction</td><td>$3k–$15k</td><td><span class="score">4.4</span></td><td>Google profile + "Bayside" landing page; agent-referred pre-sale packages</td></tr>
+<tr><td>3</td><td><b>Trade partners</b> (electricians, aircon, plumbers, NBN)</td><td>They leave holes every day; patch jobs sit right after their installs (visible in local Airtasker posts)</td><td>$100–$450</td><td><span class="score">4.0</span></td><td>Referral card + "leave it to the Doctor" handover note; 10 partners</td></tr>
+<tr><td>4</td><td><b>Strata / owners corporations</b></td><td>Large scopes, recurring, committee-approved; apartments dominate the council</td><td>$1.5k–$20k</td><td><span class="score">3.9</span></td><td>"Doctor's Rounds" plan; 5 strata managers</td></tr>
+<tr><td>5</td><td><b>Heritage / period homes</b> (St Kilda, Elwood, Balaclava)</td><td>Cornice, lath-and-plaster, sympathetic repairs — fewer competitors, premium rates</td><td>$800–$6k</td><td><span class="score">3.7</span></td><td>Portfolio gallery + heritage FAQ; ask for a restoration mentor if skills gap</td></tr>
+<tr><td>6</td><td><b>Short-stay hosts</b> (St Kilda tourism ~2m visitors in 2019)</td><td>Fast turnaround, repeat, little negotiation</td><td>$200–$700</td><td><span class="score">3.2</span></td><td>Facebook groups; same-day slot offer</td></tr>
+<tr><td>7</td><td><b>Airtasker one-offs</b></td><td>Volume and reviews; thin margins after 12.5–20% fee</td><td>$80–$300</td><td><span class="score">2.8</span></td><td>Cherry-pick $250+ jobs; use as review engine</td></tr></table></div>
+<p class="note" style="margin-top:8px">*Score is my judgement: average job value, repeat potential, lead cost, volume, and fit for a solo operator (1–5). It is not a measured figure — Beacon will replace it with real win-rate and margin data after 60 days.</p>
+<div class="flag"><b>Insight:</b> "Most profitable" and "most volume" aren't the same market. The money is in repeat B2B (1, 3, 4) plus a few premium Bayside jobs (2). Airtasker should be the <i>on-ramp</i> — a review factory — not the business.</div>
+</section>
+
+<section class="doc" id="c2"><h2>2. Brand proposition</h2>
+<p><b>Name:</b> the patch dr. ("the patch dr." as the friendly short form). <b>Positioning:</b> the premium, personable, stress-free fix-it specialist for walls and ceilings — a craftsman with the bedside manner of a GP.</p>
+<p><b>Promise:</b> We make your walls forget the whole thing. <b>Personality:</b> dry, warm, a bit cheeky, never sleazy. <b>Voice:</b> plain Aussie, no jargon, one joke max per paragraph.</p>
+<p><b>Proof points to earn and display:</b> photo-backed finishes, same-week turnaround, five-star reviews (real ones only), tidy-site promise, clear written quotes.</p>
+<p>The full identity — logo, palette, type, voice, and printable templates — is on the <a href="brand.html">Brand &amp; templates page</a>. Templates: letterhead, quote, tax invoice, purchase order, variation order, job completion &amp; warranty sheet.</p></section>
+
+<section class="doc" id="c3"><h2>3. What the website should be able to do</h2>
+<div class="tablewrap"><table class="t"><tr><th>Capability</th><th>Why</th><th>Phase</th><th>In prototype?</th></tr>
+<tr><td>Instant price range tool with photo upload</td><td>Converts browsers; filters time-wasters</td><td>1</td><td>✅</td></tr>
+<tr><td>Online booking from Dallas's real calendar</td><td>Zero phone tag</td><td>1</td><td>✅ (sample slots)</td></tr>
+<tr><td>Deposit &amp; invoice payments (card, wallets, bank)</td><td>Secures work, shortens cash cycle</td><td>1</td><td>✅ simulated</td></tr>
+<tr><td>Postcode/service-area checker</td><td>Local SEO + qualifies leads</td><td>1</td><td>✅</td></tr>
+<tr><td>Click-to-call / SMS, WhatsApp-style chat</td><td>Mobile-first customers</td><td>1</td><td>✅ AI chat (scripted)</td></tr>
+<tr><td>Before/after gallery with slider</td><td>Visual proof sells plastering</td><td>1</td><td>✅</td></tr>
+<tr><td>Live Google reviews feed</td><td>Trust without fake testimonials</td><td>1</td><td>Placeholder</td></tr>
+<tr><td>Agent / strata fast-lane portal</td><td>Repeat B2B revenue</td><td>1</td><td>✅</td></tr>
+<tr><td>Suburb landing pages (one per core suburb)</td><td>"Plasterer St Kilda" and Bayside SEO</td><td>2</td><td>—</td></tr>
+<tr><td>Local business schema, Google Business sync</td><td>Rank in map pack</td><td>1</td><td>✅ JSON-LD</td></tr>
+<tr><td>Multi-channel lead capture → one inbox</td><td>Airtasker, Gumtree, FB, hipages, phone — all in one place</td><td>1</td><td>✅ HQ inbox</td></tr>
+<tr><td>Job-status link for customers (progress, photos, pay)</td><td>Fewer "where's Dallas" calls</td><td>2</td><td>—</td></tr>
+<tr><td>Automated review requests &amp; follow-ups</td><td>Reviews compound</td><td>2</td><td>HQ concept</td></tr>
+<tr><td>Maintenance plan sign-up ("Doctor's Rounds")</td><td>Recurring revenue</td><td>2</td><td>Agents page</td></tr>
+<tr><td>Accessibility (WCAG AA), fast mobile load, privacy page</td><td>Legal and conversion</td><td>1</td><td>✅ baseline</td></tr>
+<tr><td>Blog / how-to ("how to patch a plasterboard hole")</td><td>Long-tail search, shows expertise</td><td>3</td><td>—</td></tr>
+<tr><td>Gift-card / referral rewards</td><td>Word of mouth</td><td>3</td><td>—</td></tr></table></div></section>
+
+<section class="doc" id="c4"><h2>4. Channels to market — costs &amp; priority</h2>
+<div class="tablewrap"><table class="t"><tr><th>Priority</th><th>Channel</th><th>Cost (sourced)</th><th>Verdict</th></tr>
+<tr><td>1</td><td><b>Google Business Profile</b> — free listing, photos, reviews, Q&amp;A (<a href="https://business.google.com">business.google.com</a>)</td><td>Free</td><td>Do first. Highest-intent local traffic. Claim it, add 20+ real photos, ask every customer for a review.</td></tr>
+<tr><td>2</td><td><b>Own website + local SEO</b></td><td>Domains already bought; static hosting free to ~$30/mo</td><td>Compounding asset. Suburb pages, schema, fast load.</td></tr>
+<tr><td>3</td><td><b>Agents / property managers (direct outreach)</b></td><td>Time only</td><td>Best margin and repeat. Beacon builds the list; Dallas does the coffee.</td></tr>
+<tr><td>4</td><td><b>Trade-partner referrals</b></td><td>Referral thank-you (Dallas decides)</td><td>Warm leads; zero acquisition cost.</td></tr>
+<tr><td>5</td><td><b>Airtasker</b> (<a href="https://www.airtasker.com">airtasker.com</a>)</td><td>Tasker fee 12.5–20% of task price plus tax on the fee, charged when assigned; customers also pay a connection fee</td><td>Use selectively for reviews and fill-in work. Don't bid on $10 jobs. Oneflare reportedly closed 30 Jun 2026 and now routes to Airtasker (vendor claim — verify).</td></tr>
+<tr><td>6</td><td><b>Facebook page &amp; community groups</b></td><td>Free</td><td>Local trust; post finished jobs weekly (Beacon drafts).</td></tr>
+<tr><td>7</td><td><b>Google Local Services / search ads</b></td><td>Pay per lead; benchmarks range roughly $6–$63/lead across sources, varying by trade and area</td><td>Test small after reviews build. Check plaster/paint eligibility in Australia first.</td></tr>
+<tr><td>8</td><td><b>hipages</b> (<a href="https://hipages.com.au">hipages.com.au</a>)</td><td>Third-party estimates: plan roughly $139–$649/month plus credits per lead, leads shared with ~3 tradies</td><td>Optional 1-month trial; track cost per won job before continuing.</td></tr>
+<tr><td>9</td><td><b>Gumtree</b></td><td>Free–low</td><td>Low-quality, price-driven. Test only.</td></tr></table></div>
+<div class="flag"><b>Payments tip:</b> Australia banned card surcharges on Visa/Mastercard/eftpos from 1 Oct 2026, so card fees (Stripe domestic about 1.7% + 30c on standard pricing; Stripe announced lower domestic rates from 1 Oct 2026 — confirm current) now come out of margin. Build ~2% into prices and offer PayTo/bank transfer for big jobs.</div>
+<h3>90-day plan</h3>
+<ul class="tight"><li><b>Days 1–14:</b> Claim Google profile; point the two spare domains at thepatchdr.au; launch site; add real photos; set up ServiceM8 + Xero; start Quill (draft-only).</li>
+<li><b>Days 15–45:</b> Outreach to 20 agencies and 10 trade partners; Airtasker for reviews only; first 15 Google reviews.</li>
+<li><b>Days 46–90:</b> Suburb pages, Doctor's Rounds pilot with 2 strata managers, test one paid channel with a $300 cap, review channel ROI with Beacon.</li></ul>
+<p class="note">Month-1 cash budget estimate: $0–$150 (software trials aside).</p></section>
+
+<section class="doc" id="c5"><h2>5. Site architecture &amp; funnel</h2>
+<div class="arch"><svg viewBox="0 0 820 300" style="width:100%;min-width:700px" role="img" aria-label="Architecture diagram"><defs><marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0l8 4-8 4z" fill="#2A2F31"/></marker></defs>
+<g font-family="Barlow,sans-serif" font-size="12" fill="#2A2F31" text-anchor="middle">
+<rect x="10" y="20" width="130" height="210" rx="12" fill="#F1F1F0" stroke="#2A2F31"/><text x="75" y="42" font-weight="700">LEADS IN</text><text x="75" y="70">Website quote tool</text><text x="75" y="92">Booking widget</text><text x="75" y="114">Airtasker</text><text x="75" y="136">Gumtree / FB</text><text x="75" y="158">hipages</text><text x="75" y="180">Google profile</text><text x="75" y="202">Phone / SMS</text>
+<rect x="190" y="70" width="130" height="110" rx="12" fill="#E3263E"/><text x="255" y="108" fill="#fff" font-weight="700">ONE INBOX</text><text x="255" y="130" fill="#fff">Zapier / email-to-job</text><text x="255" y="150" fill="#fff">Quill drafts replies</text>
+<rect x="370" y="20" width="150" height="90" rx="12" fill="#2A2F31"/><text x="445" y="50" fill="#fff" font-weight="700">ServiceM8</text><text x="445" y="72" fill="#fff">jobs · quotes · schedule</text><text x="445" y="92" fill="#fff">photos · job cards</text>
+<rect x="370" y="140" width="150" height="90" rx="12" fill="#3C4345"/><text x="445" y="170" fill="#fff" font-weight="700">Google Workspace</text><text x="445" y="192" fill="#fff">Calendar · Gmail</text><text x="445" y="212" fill="#fff">Drive · Sheets</text>
+<rect x="580" y="20" width="110" height="90" rx="12" fill="#A9B1B3"/><text x="635" y="50" font-weight="700">Stripe / PayTo</text><text x="635" y="72">deposits &amp;</text><text x="635" y="90">balances</text>
+<rect x="580" y="140" width="110" height="90" rx="12" fill="#FF9AA5"/><text x="635" y="170" font-weight="700">Xero</text><text x="635" y="192">invoices · bank feed</text><text x="635" y="212">GST / BAS</text>
+<rect x="730" y="80" width="80" height="100" rx="12" fill="#F1F1F0" stroke="#2A2F31"/><text x="770" y="120" font-weight="700">Accountant</text><text x="770" y="142">+ Dallas</text>
+<path d="M140 125H188M320 110L368 70M320 140L368 180M520 65H578M520 185H578M690 65L730 110M690 185L730 150" stroke="#2A2F31" stroke-width="2" fill="none" marker-end="url(#ar)"/></g></svg></div>
+<h3>Hosting &amp; build options</h3>
+<ul class="tight"><li><b>A (recommended): static site</b> (this prototype) on free/cheap hosting such as Cloudflare Pages or Netlify, forms posted to Zapier/Make → ServiceM8 + Google Sheet + email. Fast, cheap, Claude can edit every file.</li>
+<li><b>B: Wix</b> if Dallas wants drag-and-drop editing himself (bookings and payments built in; less flexible, higher monthly cost).</li>
+<li><b>C: ServiceM8 online booking widget embedded in the static site</b> for the simplest "live" path in week one.</li></ul>
+<p><b>Payment gateway:</b> Stripe Checkout or Payment Links for deposits (hosted — no card data on the site); ServiceM8's built-in payments for on-site balances; bank transfer / PayTo for big jobs. Stripe pricing: <a href="https://stripe.com/au/pricing">stripe.com/au/pricing</a>.</p></section>
+
+<section class="doc" id="c6"><h2>6. Business management tools</h2>
+<div class="tablewrap"><table class="t"><tr><th>Need</th><th>Recommended</th><th>Cost (checked Nov 2026)</th><th>Claude integration</th></tr>
+<tr><td>Job management, quoting, scheduling, job photos</td><td><b>ServiceM8</b> (<a href="https://servicem8.com/au">servicem8.com/au</a>)</td><td>Free (30 jobs/mo, 1 user), Starter $29/mo (50 jobs), Growing $79, Premium $149; flat price, unlimited staff; Xero sync</td><td>Via Zapier/Make or email-to-job; no native Claude connector that I know of</td></tr>
+<tr><td>Bookkeeping, GST/BAS, bank feeds</td><td><b>Xero</b> (<a href="https://xero.com/au">xero.com/au</a>)</td><td>Ignite $37/mo, Grow $78/mo (rises took effect 1 Jul 2026; introductory discounts vary — check at sign-up)</td><td>Ledger connectors exist in Claude's small-business tooling (Xero, QuickBooks, MYOB)</td></tr>
+<tr><td>Calendar, email, files, price-book sheet</td><td><b>Google Workspace</b> (Gmail, Calendar, Drive, Sheets)</td><td>Free personal or from ~$10/mo business</td><td>Native Claude connectors — live today</td></tr>
+<tr><td>To-do / job checklists</td><td><b>Todoist</b> (optional)</td><td>Free tier available</td><td>Native Claude connector</td></tr>
+<tr><td>Payments</td><td><b>Stripe</b> + bank transfer</td><td>Pay-as-you-go per transaction</td><td>Stripe appears in Claude's small-business connectors</td></tr>
+<tr><td>Glue</td><td><b>Zapier</b> or Make</td><td>Free–$30ish/mo</td><td>Claude's build-connector skill uses Zapier for unsupported apps</td></tr></table></div>
+<p class="note">Fergus and Tradify are credible alternatives to ServiceM8 (Tradify is per-user priced); I chose ServiceM8 for flat pricing, popularity with Australian tradies and Xero integration.</p></section>
+
+<section class="doc" id="c7"><h2>7. The AI crew operating model</h2>
+<div class="lanes">
+<div class="panel"><h3>Claude &amp; Co. do</h3><ul class="tight"><li>Inbox triage and first-draft replies (labelled AI)</li><li>Photo-based quote drafts from Dallas's price book</li><li>Scheduling and route-clustering</li><li>Invoices, reconciliation, overdue chasing, BAS prep</li><li>Website edits, suburb pages, Google posts, review requests</li><li>Weekly brief: jobs, cash, channel ROI, risks</li></ul></div>
+<div class="panel"><h3>Dallas does</h3><ul class="tight"><li>All hands-on work and site judgement</li><li>Approves every quote, price change, refund and promise</li><li>Customer conversations that matter</li><li>Anything involving safety (lead/asbestos), warranties, disputes</li></ul></div>
+<div class="panel"><h3>How it runs</h3><ul class="tight"><li><b>Scheduled tasks</b> (6:45 am brief, nightly lead sweep, Sunday review) — each prints its timezone and "today" date</li><li><b>Connectors</b> to Gmail, Calendar, Drive, Sheets</li><li><b>Claude Code</b> for site changes</li><li>Autonomy ladder: draft → approve → act-and-report</li></ul></div></div>
+<p>Rules of the road (also published to customers on the <a href="crew.html">crew page</a>): Dallas approves anything binding; AI always identifies itself; no money moves without a human yes; every action is logged; there's an off switch.</p>
+<p><b>Cost note:</b> I haven't priced AI usage here — it depends on the Claude plan Simon or Dallas uses and how many photos/quotes a month. Get one real month of usage before committing.</p></section>
+
+<section class="doc" id="c8"><h2>8. Next steps</h2>
+<ul class="tight"><li>☐ Simon: confirm with Dallas that he wants this (and that he's happy to be the face).</li><li>☐ Dallas: portrait + 20 best job photos, licence/insurance details, ABN, GST status, his real price book.</li><li>☐ Simon: set redirects from patchdoctor.com.au and drpatch.com.au to thepatchdr.au.</li><li>☐ Claude: wire forms to ServiceM8/Zapier, build the Google Business Profile post pack, produce suburb landing pages.</li><li>☐ Claude: switch on Quill at Level 0 (draft only) for two weeks.</li></ul></section>
+
+<h3 style="margin-top:34px">Sources</h3>
+<ul class="note tight"><li>City of Port Phillip: <a href="https://www.portphillip.vic.gov.au/people-and-community/who-lives-in-our-city/demographics/">Demographics</a>; <a href="https://profile.id.com.au/port-phillip/dwellings?WebID=190">.id dwellings profile</a>; St Kilda Strategic Plan background report (Dec 2021)</li>
+<li>Jellis Craig suburb reports Aug 2026 ( <a href="https://www.jelliscraig.com.au/the-report/bayside/bayside-local-market-update">Bayside update</a>); <a href="https://www.woodards.com.au/market-reports/elwood/">Woodards Elwood</a>; <a href="https://www.kayburton.com.au/baysides-lifestyle-appeal-endures-as-active-buyers-drive-a-quality-first-market/">Kay &amp; Burton</a></li>
+<li>Airtasker local pages: <a href="https://airtasker.com/au/services/plasterer/st-kilda-vic">plasterer St Kilda</a>, <a href="https://airtasker.com/au/services/painting/st-kilda-vic/">painting St Kilda</a>; <a href="https://www.finder.com.au/money/guide-to-airtasker-all-your-questions-answered">Finder on Airtasker fees</a></li>
+<li><a href="https://whatsthedamage.com.au/tradies/hipages-alternatives/">WTD hipages alternatives</a> (vendor-reported; verify) · <a href="https://www.yellowpages.com.au/st-kilda-west-vic/bpp/the-patch-dr-580938972">Yellow Pages listing</a></li>
+<li><a href="https://www.capterra.com/p/110711/ServiceM8/pricing/">ServiceM8 pricing</a> · <a href="https://www.xero.com/au/signup/">Xero plans</a> · <a href="https://support.stripe.com/questions/updates-to-card-pricing-in-australia-from-october-2026">Stripe Oct 2026 card pricing</a></li></ul>
+</div></main>
+<div id="foot"></div>
+<script src="js/site.js"></script><script>PD.mount('')</script></body></html>

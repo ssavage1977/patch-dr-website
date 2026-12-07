@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAQs — the patch dr.</title>
+<meta name="description" content="Answers on quotes, deposits, older buildings and more.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<div id="proto-bar"></div>
+<header class="nav" id="nav"></header>
+<main>
+<section class="pagehead"><div class="wrap"><h1>FAQs</h1><svg class="swoosh" viewBox="0 0 150 12" aria-hidden="true"><path d="M3 8C40 2 100 2 147 7"/></svg><p>Straight answers.</p></div></section>
+<section><div class="wrap narrow faq"><details><summary>Do you only do tiny jobs?</summary><p>No — a single patch to a whole-home repaint. Small jobs have a minimum visit fee so the numbers work for everyone.</p></details><details><summary>How does the photo quote work?</summary><p>Snap photos, send them by text or the form, and we scope it and send a written quote. Most come back the same day.</p></details><details><summary>Will you match my existing paint?</summary><p>Yes. Dallas colour-matches or uses your leftover tin. Pre-1970s homes get a lead-paint check before sanding.</p></details><details><summary>Older St Kilda building — anything I should know?</summary><p>Period plaster can hide surprises (lath, lime, asbestos in some older materials). Dallas assesses first and tells you plainly if a specialist is needed.</p></details><details><summary>How do I pay?</summary><p>A deposit online to lock the slot, balance when you’re happy. Card, Apple/Google Pay or bank transfer. Invoice emailed automatically.</p></details><details><summary>Do you work for agents and strata managers?</summary><p>Yes — see the <a href="agents.html">fast lane</a>.</p></details><details><summary>Is the chat assistant a real person?</summary><p>No. It’s an AI assistant called Quill and it says so. Dallas reads the chats and handles anything that needs a human.</p></details><details><summary>Which areas do you cover?</summary><p>St Kilda, Balaclava, Elwood, Elsternwick, Windsor, South Melbourne, Albert Park, Port Melbourne, plus Bayside — Brighton, Hampton, Sandringham, Black Rock.</p></details></div></section><section class="cta2"><div class="bg"></div><div class="wrap"><h2>Still wondering? <em>Ask Dallas.</em></h2><a class="btn primary" href="contact.html">Contact us</a></div></section></main>
+<div id="foot"></div>
+<script src="js/site.js"></script>
+<script>
+PD.mount('');
+PD.ready(() => {
+  const here=location.pathname.split('/').pop()||'index.html';
+  document.querySelectorAll('nav.links > a').forEach(a=>{ if(a.getAttribute('href')===here) a.classList.add('on'); });
+});
+</script>
+</body>
+</html>

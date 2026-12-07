@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HQ Dashboard (prototype) — the patch dr.</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<style>
+body{background:#F2EEE3}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0}
+.tabs button{border:0;background:#fff;padding:10px 18px;border-radius:99px;font-weight:700;cursor:pointer;font-family:inherit;color:var(--ink);border:1.5px solid var(--line)}
+.tabs button[aria-selected=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pane{display:none}.pane.on{display:block}
+.lead{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:12px;display:grid;grid-template-columns:1fr auto;gap:12px}
+.lead .src{font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.draft{background:#F3F4F4;border-left:4px solid var(--sage);border-radius:8px;padding:10px 12px;margin-top:10px;font-size:.9rem}
+.draft b{color:var(--ink)}
+.kan{display:grid;grid-template-columns:repeat(6,minmax(170px,1fr));gap:12px;overflow-x:auto;padding-bottom:8px}
+.col{background:#E9E3D3;border-radius:14px;padding:10px;min-height:220px}
+.col h4{font-family:var(--body);font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;margin:2px 4px 8px}
+.kc{background:#fff;border-radius:10px;padding:10px;margin-bottom:8px;font-size:.85rem;box-shadow:0 1px 0 var(--line)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-bottom:18px}
+.kpi{background:#fff;border-radius:16px;padding:18px;border:1px solid var(--line)}
+.kpi .n{font-family:var(--display);font-size:2rem;font-weight:800;color:var(--ink)}
+.week{display:grid;grid-template-columns:60px repeat(6,1fr);border:1px solid var(--line);background:#fff;border-radius:14px;overflow:hidden;font-size:.8rem}
+.week>div{border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-height:54px;padding:3px}
+.week .hd{background:var(--ink);color:#fff;font-weight:700;text-align:center;min-height:0;padding:8px}
+.ev{border-radius:8px;padding:5px 7px;font-weight:600;color:#fff;font-size:.74rem;line-height:1.25}
+.log{list-style:none;padding:0;margin:0}.log li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.log svg{width:34px;height:34px;flex:none}
+.sw{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);padding:10px 14px;border-radius:12px;margin-bottom:8px}
+.sw input{width:auto}
+@media(max-width:860px){.lead{grid-template-columns:1fr}}
+</style></head>
+<body>
+<div id="proto-bar"></div><header class="nav" id="nav"></header>
+<main><div class="wrap" style="padding-top:26px;padding-bottom:50px">
+  <span class="eyebrow">Back office · prototype with sample data</span>
+  <h1 style="font-size:2.4rem">HQ — Dallas's cockpit</h1>
+  <p class="lede">Everything from every channel lands in one inbox. The crew drafts, Dallas approves. Jobs you submit on the public pages show up here live.</p>
+  <div class="tabs" role="tablist" id="tabs"></div>
+
+  <div class="pane on" id="p-inbox"></div>
+  <div class="pane" id="p-pipe"></div>
+  <div class="pane" id="p-cal"></div>
+  <div class="pane" id="p-books"></div>
+  <div class="pane" id="p-crew"></div>
+  <div class="pane" id="p-chan"></div>
+</div></main>
+<div id="foot"></div>
+<script src="js/site.js"></script>
+<script>
+PD.mount('');
+const SRC = {Airtasker:'#00A5E0','Google Business':'#4285F4',Gumtree:'#72EF36',Facebook:'#1877F2',hipages:'#FF6B00','Agent fast-lane':'#8A2BE2','Website quote tool':'#E3263E','Website booking':'#E3263E',Phone:'#2E8B57'};
+const SAMPLE = [
+ {id:'S-01',src:'Airtasker',name:'Sample: "Jo C."',suburb:'St Kilda East',lines:['3 × small patch after aircon install, paint to match'],low:240,high:390,status:'New',age:'12 min',draft:'Hi Jo — AI assistant for the patch dr. here. Three patches plus colour-matched touch-up usually runs $240–$390. Dallas can come Thursday 10:30 am to confirm. Does that work?'},
+ {id:'S-02',src:'Agent fast-lane',name:'Sample: Bayside Rentals (PM)',suburb:'Windsor',lines:['Bond-back package, 1 bed apt · PO 4471'],low:240,high:420,status:'New',age:'41 min',draft:'Thanks — received PO 4471. Next-day slot held Wed 8:00 am. Firm price $320 once Dallas has seen your photos. Keys at agency noted.'},
+ {id:'S-03',src:'Google Business',name:'Sample: Priya R.',suburb:'Elwood',lines:['Ceiling water stain + repaint, living room'],low:380,high:900,status:'New',age:'2 h',draft:'Hi Priya — sorry about the stain. If the leak is fixed, we can patch and repaint the ceiling. Can you send two photos and tell us if the roof/plumber has signed it off? (Dallas will check for moisture first.)'},
+ {id:'S-04',src:'hipages',name:'Sample: Marcus T.',suburb:'Balaclava',lines:['Repaint 2-bed apartment, walls + trims'],low:3600,high:5800,status:'Quoted',age:'1 d',draft:'Follow-up: gentle nudge — firm quote sent yesterday for $4,850. Offer a Saturday walk-through?'},
+ {id:'S-05',src:'Facebook',name:'Sample: Lena W.',suburb:'Brighton East',lines:['Fix cracked cornice, hallway (period home)'],low:300,high:700,status:'Booked',age:'2 d',draft:'',booking:'Thu 10:30 am'},
+ {id:'S-06',src:'Gumtree',name:'Sample: "Ben"',suburb:'Port Melbourne',lines:['Patch 8 holes, cheap as possible'],low:440,high:760,status:'On site',age:'3 d',draft:''},
+ {id:'S-07',src:'Phone',name:'Sample: Karen D.',suburb:'Sandringham',lines:['Full interior repaint 3-bed house'],low:6000,high:10200,status:'Invoiced',age:'9 d',draft:''},
+ {id:'S-08',src:'Airtasker',name:'Sample: Tom H.',suburb:'St Kilda',lines:['Patch + paint wall'],low:180,high:260,status:'Paid',age:'11 d',draft:''}
+];
+const live = () => PD.leads().map(l => Object.assign({age:'just now', draft:'Draft from Quill will appear here — Dallas approves before anything is sent.'}, l));
+const all = () => live().concat(SAMPLE);
+const STAGES = ['New','Quoted','Booked','On site','Invoiced','Paid'];
+const stageOf = s => s==='Deposit paid' ? 'Booked' : s;
+const col = s => SRC[s] || '#666';
+const range = l => l.high ? `${PD.money(l.low)}–${PD.money(l.high)}` : 'assessment';
+
+const TABS = [['inbox','Unified inbox'],['pipe','Pipeline'],['cal','Calendar'],['books','Books'],['crew','Crew & approvals'],['chan','Channels']];
+const tabs = document.getElementById('tabs');
+tabs.innerHTML = TABS.map((t,i) => `<button role="tab" data-t="${t[0]}" aria-selected="${i===0}">${t[1]}</button>`).join('');
+tabs.onclick = e => { const b = e.target.closest('button'); if(!b) return; tabs.querySelectorAll('button').forEach(x => x.setAttribute('aria-selected', x===b)); document.querySelectorAll('.pane').forEach(p => p.classList.toggle('on', p.id==='p-'+b.dataset.t)); };
+
+function inbox(){
+  const items = all().filter(l => stageOf(l.status)==='New');
+  document.getElementById('p-inbox').innerHTML = `<p class="note">${items.length} waiting. Sources: website, Airtasker, Gumtree, Facebook, Google, hipages, agents, phone/SMS — all through one door (Zapier/email-to-job in production).</p>` + items.map(l => `<div class="lead" data-id="${l.id}"><div><span class="src" style="color:${col(l.src)}">● ${l.src}</span> <span class="badge">${l.age}</span><h3 style="margin:6px 0 2px;font-size:1.1rem">${l.name} · ${l.suburb||''}</h3><div class="mut">${(l.lines||[]).join('; ')}${l.notes?' — '+l.notes:''}</div><div style="margin-top:4px"><b>Est: ${range(l)}</b>${l.depositPaid?' <span class="badge ok">deposit paid</span>':''}${l.photos?` <span class="badge">${l.photos} photos</span>`:''}</div>
+    <div class="draft"><b>Quill's draft (AI):</b> ${l.draft||'—'}</div></div>
+    <div style="display:flex;flex-direction:column;gap:6px;min-width:150px"><button class="btn primary sm" data-a="approve">Approve &amp; send</button><button class="btn ghost sm" data-a="edit">Edit draft</button><button class="btn ghost sm" data-a="decline">Politely decline</button></div></div>`).join('') || '<div class="panel">Inbox zero. Chuffed is delighted.</div>';
+}
+document.getElementById('p-inbox').onclick = e => { const b = e.target.closest('button[data-a]'); if(!b) return; const id = b.closest('.lead').dataset.id; const a = b.dataset.a;
+  if(a==='edit') return PD.toast('Editing opens the draft in a text box (not wired in prototype)');
+  const live = PD.leads().some(l => l.id===id);
+  if(live) PD.updateLead(id, {status: a==='approve' ? 'Quoted':'Declined'}); else { const s = SAMPLE.find(x => x.id===id); s.status = a==='approve' ? 'Quoted':'Declined'; }
+  PD.toast(a==='approve' ? 'Approved — reply sent via original channel (simulated)' : 'Declined politely (simulated)'); render(); };
+
+function pipe(){
+  const items = all();
+  document.getElementById('p-pipe').innerHTML = `<div class="kan">${STAGES.map(s => { const its = items.filter(l => stageOf(l.status)===s); return `<div class="col"><h4>${s} (${its.length})</h4>${its.map(l => `<div class="kc"><b>${l.name.replace('Sample: ','')}</b><br><span class="mut">${l.suburb||''} · ${range(l)}</span><br><span style="color:${col(l.src)};font-weight:700;font-size:.72rem">${l.src}</span>${s!=='Paid'?` <button class="btn ghost sm" style="padding:2px 10px;font-size:.72rem" data-adv="${l.id}">→</button>`:''}</div>`).join('')}</div>`; }).join('')}</div>`; }
+document.getElementById('p-pipe').onclick = e => { const b = e.target.closest('[data-adv]'); if(!b) return; const id = b.dataset.adv; const l = all().find(x => x.id===id); const next = STAGES[Math.min(5, STAGES.indexOf(stageOf(l.status))+1)];
+  if(PD.leads().some(x => x.id===id)) PD.updateLead(id,{status:next}); else SAMPLE.find(x=>x.id===id).status = next; PD.toast(next==='Invoiced' ? 'Tally drafts the invoice for approval' : 'Moved to '+next); render(); };
+
+function cal(){
+  const days = ['Mon','Tue','Wed','Thu','Fri','Sat'];
+  const ev = {'Mon-8':['Elwood patch ×5','#3C4345',2],'Mon-1':['Quote walk — Balaclava','#E3263E',1],'Tue-8':['Brighton East cornice','#2A2F31',3],'Wed-8':['Windsor bond-back (agent)','#8A2BE2',1],'Wed-1':['St Kilda E aircon patches','#00A5E0',1],'Thu-10':['Brighton cornice walk','#E3263E',1],'Fri-8':['Sandringham repaint — day 1','#2A2F31',4],'Sat-8':['Sandringham repaint — day 2','#2A2F31',3]};
+  const hrs = ['8','10','1','3'];
+  let h = '<div class="hd"></div>' + days.map(d => `<div class="hd">${d}</div>`).join('');
+  hrs.forEach(t => { h += `<div style="font-weight:700;color:var(--mut)">${t}${t==='8'||t==='10'?'am':'pm'}</div>` + days.map(d => { const e = ev[d+'-'+t]; return `<div>${e?`<div class="ev" style="background:${e[1]}">${e[0]}</div>`:''}</div>`; }).join(''); });
+  document.getElementById('p-cal').innerHTML = `<div class="week">${h}</div><div class="draft" style="margin-top:14px"><b>Dispatch suggests (AI):</b> Move "Quote walk — Balaclava" to Wed 3 pm: it's 4 min from the St Kilda East job and saves ~35 min of driving. Exterior jobs Thu are at risk (rain forecast) — swap with an interior day? <button class="btn dark sm" onclick="PD.toast('Calendar updated (simulated) — Google Calendar sync in production')">Approve swap</button></div><p class="note" style="margin-top:10px">Production: two-way sync with Google Calendar / ServiceM8 scheduling; the website booking tool reads free slots from it.</p>`; }
+
+function books(){
+  const m = [4200,5100,3900,6400,5800,7300]; const mx = Math.max(...m); const lab = ['Jun','Jul','Aug','Sep','Oct','Nov'];
+  const bars = m.map((v,i) => `<g><rect x="${20+i*62}" y="${150-v/mx*130}" width="42" height="${v/mx*130}" rx="6" fill="${i===5?'#E3263E':'#3C4345'}"/><text x="${41+i*62}" y="168" text-anchor="middle" font-size="11" fill="#5F6769">${lab[i]}</text><text x="${41+i*62}" y="${144-v/mx*130}" text-anchor="middle" font-size="10" fill="#2A2F31" font-weight="700">$${(v/1000).toFixed(1)}k</text></g>`).join('');
+  document.getElementById('p-books').innerHTML = `<p class="note">SAMPLE NUMBERS — in production Tally reads these live from Xero.</p><div class="kpis"><div class="kpi"><div class="mut">This month (billed)</div><div class="n">$7,300</div></div><div class="kpi"><div class="mut">Outstanding</div><div class="n">$1,860</div></div><div class="kpi"><div class="mut">Materials this month</div><div class="n">$940</div></div><div class="kpi"><div class="mut">${PD.GST_REGISTERED?'GST to set aside':'GST status'}</div><div class="n" style="font-size:1.2rem">${PD.GST_REGISTERED?'$664':'Not registered (assumed)'}</div></div></div>
+  <div class="panel"><h3>Monthly billings</h3><svg viewBox="0 0 400 180" style="width:100%;max-width:560px">${bars}</svg></div>
+  <h3 style="margin-top:22px">Invoices</h3><div class="tablewrap"><table class="t"><tr><th>#</th><th>Customer</th><th>Amount</th><th>Status</th><th></th></tr>
+  <tr><td>INV-0112</td><td>Sandringham repaint</td><td>$6,200</td><td><span class="badge sun">Sent · due 7d</span></td><td></td></tr>
+  <tr><td>INV-0109</td><td>Bayside Rentals (PO 4398)</td><td>$640</td><td><span class="badge coral">12 days overdue</span></td><td><button class="btn dark sm" onclick="PD.toast('Tally drafted a friendly reminder — awaiting your approval')">Tally: draft chase</button></td></tr>
+  <tr><td>INV-0107</td><td>Tom H., St Kilda</td><td>$220</td><td><span class="badge ok">Paid</span></td><td></td></tr></table></div>`; }
+
+const CREW = [['quill','Quill','Enquiries & quotes'],['tally','Tally','Invoices & books'],['dispatch','Dispatch','Calendar & jobs'],['beacon','Beacon','Web & reviews'],['chuffed','Chuffed','Morale']];
+const LOG = [['dispatch','Held a Wednesday 8 am slot for the agent request (S-02) — will release at 5 pm if unconfirmed.'],['quill','Drafted 3 replies overnight, all waiting in the inbox. None sent.'],['tally','Matched Tom H.\'s $220 payment to INV-0107 and filed the receipt.'],['beacon','Review request queued for Lena W. — sends tomorrow only if you tick "job complete".'],['chuffed','6 jobs closed this fortnight, best run since July. Taking Thursday afternoon off wouldn\'t hurt.'],['head','Sunday brief ready: 4 jobs, 2 quotes pending, 1 overdue invoice.']];
+function crew(){
+  const off = PD.store.get('pd_off', {});
+  document.getElementById('p-crew').innerHTML = `<div class="split" style="display:grid;grid-template-columns:1fr 1fr;gap:20px"><div><h3>Crew switchboard</h3>${CREW.map(c => `<label class="sw" style="margin:0 0 8px"><input type="checkbox" data-c="${c[0]}" ${off[c[0]]?'':'checked'}>${PD.avatar(c[0],34)}<span><b>${c[1]}</b> — ${c[2]}</span></label>`).join('')}<p class="note">Untick to pause any crew member. Everything keeps working with standard tools; nothing is locked in.</p><button class="btn ghost sm" id="killall">🛑 Big red off switch (pause all)</button></div>
+  <div><h3>What the crew did (activity log)</h3><ul class="log">${LOG.map(l => `<li>${PD.avatar(l[0],34)}<span>${l[1]}</span></li>`).join('')}</ul></div></div>`;
+  document.getElementById('p-crew').onchange = e => { const c = e.target.dataset.c; if(!c) return; off[c] = !e.target.checked; PD.store.set('pd_off', off); PD.toast(CREW.find(x=>x[0]===c)[1] + (off[c]?' paused':' back on')); };
+  document.getElementById('killall').onclick = () => { CREW.forEach(c => off[c[0]] = true); PD.store.set('pd_off', off); crew(); PD.toast('Crew paused. Website & books keep running.'); }; }
+
+function chan(){
+  const rows = [['Google Business Profile','Free',14,45,'0','Do first — highest-intent, free'],['Own website (SEO + quote tool)','~$25–60/mo',9,40,'—','Compounds; your asset'],['Agents / property managers','Time only',6,70,'—','Best margin & repeat'],['Airtasker','12.5–20% + tax on fee*',22,25,'—','Volume + reviews; avoid race to $10'],['Facebook / community groups','Free',8,30,'—','Good locally; Chuffed posts wins'],['Gumtree','Free–low',5,15,'—','Low quality; test only'],['hipages','Plan + per-lead fees†',4,20,'—','Test 1 month, track win rate']];
+  document.getElementById('p-chan').innerHTML = `<p class="note">SAMPLE data. Beacon builds this table from real leads and Xero revenue — the point is to see cost per <i>won</i> job.</p><div class="tablewrap"><table class="t"><tr><th>Channel</th><th>Cost</th><th>Leads / mo</th><th>Win rate %</th><th>Verdict</th></tr>${rows.map(r => `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}%</td><td>${r[5]}</td></tr>`).join('')}</table></div><p class="note" style="margin-top:8px">*Airtasker service fee is charged on assignment, 12.5–20% depending on tier. †Vendor-reported ranges; verify before signing up.</p>`; }
+
+function render(){ inbox(); pipe(); cal(); books(); crew(); chan(); }
+render();
+</script></body></html>
